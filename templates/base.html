@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini Letterboxd</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        nav a { margin-right: 15px; text-decoration: none; color: blue; }
+        .review { border: 1px solid #ddd; padding: 15px; margin-bottom: 10px; border-radius: 5px; }
+        .rating { color: orange; font-weight: bold; }
+        .flash { padding: 10px; background-color: #f0f0f0; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('index') }}">Główna</a>
+        {% if session.get('user_id') %}
+            <span>Witaj, {{ session.username }}!</span>
+            <a href="{{ url_for('add_review') }}">Dodaj Film</a>
+            <a href="{{ url_for('logout') }}">Wyloguj</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Logowanie</a>
+            <a href="{{ url_for('register') }}">Rejestracja</a>
+        {% endif %}
+    </nav>
+    <hr>
+    
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="flash">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</body>
+</html>

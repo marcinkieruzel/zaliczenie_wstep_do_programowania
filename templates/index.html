@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Ostatnie Recenzje (Sortowane wg oceny)</h2>
+    
+    {% for review in reviews %}
+        <div class="review">
+            <h3>{{ review.title }}</h3>
+            <p class="rating">Ocena: {{ review.rating }}/10 ({{ review.get_stars() }})</p>
+            <p>{{ review.review_text }}</p>
+            <small>Dodał: {{ review.author }}</small>
+        </div>
+    {% else %}
+        <p>Brak recenzji.</p>
+    {% endfor %}
+{% endblock %}
